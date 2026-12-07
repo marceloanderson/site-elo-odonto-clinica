@@ -5,7 +5,6 @@ Site institucional em português com navegação por seções, tratamentos, Raio
 ## Configuração antes de publicar
 
 Em `src/lib/clinic.ts`, informe:
-
 - `whatsapp`: número brasileiro completo, com 55 e DDD, apenas dígitos.
 - `address`, `city`, `region`, `postalCode`: endereço confirmado.
 - `email`: opcional.

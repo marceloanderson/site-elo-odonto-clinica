@@ -82,27 +82,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Elo Odonto Clínica | Seu sorriso, nossa conexão" },
-      {
-        name: "description",
-        content:
-          "Odontologia moderna e acolhedora na Elo Odonto Clínica, com Raio-X Panorâmico no local.",
-      },
+      { name: "description", content: "Odontologia moderna e acolhedora na Elo Odonto Clínica, com Raio-X Panorâmico no local." },
       { name: "author", content: "Elo Odonto Clínica" },
       { property: "og:title", content: "Elo Odonto Clínica" },
-      {
-        property: "og:description",
-        content: "Cuidado odontológico próximo, moderno e feito para você.",
-      },
+      { property: "og:description", content: "Cuidado odontológico próximo, moderno e feito para você." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap",
-      },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,

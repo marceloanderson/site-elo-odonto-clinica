@@ -1,5 +1,4 @@
 <!-- LOVABLE:BEGIN -->
-
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -28,14 +27,14 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
-
 <!-- LOVABLE:END -->
 
 ## Project architecture
-
 - Keep public clinic details and destination link generation in `src/lib/clinic.ts`; a single configuration prevents inconsistent contact links.
 - The institutional site is one explicitly requested scrolling page with section anchors; keep page metadata on the index route.
 - Use direct WhatsApp scheduling, not a simulated contact form; missing numbers show an honest Instagram fallback and never generate fake destinations.
 - Configure Nitro's Vercel preset for exports; Lovable's sandbox overrides its own deployment target automatically.
 - Generate sitemap and robots in the prebuild script using VITE_SITE_URL; omit unknown canonical/contact metadata instead of publishing fictional data.
 - Store all visual tokens and shared page styling in src/styles.css and reusable Elo controls under src/components/elo; preserve semantic component variants.
+
+- Scroll and reveal motion lives in src/components/elo/motion.tsx (IntersectionObserver + CSS transforms, no animation library); content stays visible without JS and motion is off under prefers-reduced-motion — keeps the site light.
