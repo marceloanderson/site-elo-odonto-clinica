@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clinic, whatsappLink } from "@/lib/clinic";
+import { clinic, formatPhone, whatsappLink } from "@/lib/clinic";
 
 describe("Clinic contact destinations", () => {
   it("uses the official Instagram supplied by the clinic", () => {
@@ -8,9 +8,26 @@ describe("Clinic contact destinations", () => {
   it("uses the Google Maps destination supplied by the clinic", () => {
     expect(clinic.maps).toBe("https://maps.app.goo.gl/6p4g5zrqGDnuhcjVA");
   });
+  it("configures the official WhatsApp number for the clinic", () => {
+    expect(clinic.whatsapp).toBe("551123623826");
+    const link = whatsappLink(clinic.whatsapp);
+    expect(link?.split("?")[0]).toBe("https://wa.me/551123623826");
+    expect(decodeURIComponent(link ?? "")).toContain(
+      "Olá, Elo Odonto Clínica! Gostaria de agendar uma avaliação. Pode me ajudar?",
+    );
+  });
+  it("formats the phone number correctly for display", () => {
+    expect(formatPhone(clinic.whatsapp)).toBe("(11) 2362-3826");
+    expect(formatPhone("1123623826")).toBe("(11) 2362-3826");
+    expect(formatPhone("5511999991234")).toBe("(11) 99999-1234");
+  });
   it("does not send a visitor to an invented WhatsApp number", () => {
     expect(whatsappLink("")).toBeNull();
     expect(whatsappLink("123")).toBeNull();
+  });
+  it("handles numbers provided with or without country code", () => {
+    const linkWithoutDDI = whatsappLink("1123623826", "uma avaliação");
+    expect(linkWithoutDDI?.split("?")[0]).toBe("https://wa.me/551123623826");
   });
   it("sends the requested exam in the WhatsApp message", () => {
     const link = whatsappLink("55 (11) 99999-1234", "um Raio-X Panorâmico");
