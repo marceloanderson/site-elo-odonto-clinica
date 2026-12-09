@@ -1,4 +1,4 @@
-import logoElo from "@/assets/logo-elo-odonto-clinica.jpeg";
+import logoElo from "@/assets/logo-elo-odonto-clinica.png";
 
 export function BrandSymbol({ className = "brand-symbol" }: { className?: string }) {
   return (
