@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { useSiteMotion } from "@/components/elo/motion";
 import { clinic, formatPhone, navigation, whatsappLink } from "@/lib/clinic";
 import smileImage from "@/assets/elo-smile.jpg";
-import spaceImage from "@/assets/elo-space.jpg";
+import panoramicImage from "@/assets/elo-panoramico.jpg";
 import spaceImagePrincipal from "@/assets/principal.png";
 
 const title = "Elo Odonto Clínica | Odontologia moderna e Raio-X Panorâmico";
@@ -225,17 +225,17 @@ function Index() {
           <div className="site-container xray-layout">
             <div className="xray-photo" data-reveal>
               <img
-                src={spaceImage}
-                alt="Ambiente odontológico moderno com cadeira e equipamentos, imagem ilustrativa"
-                width={1024}
-                height={1024}
+                src={panoramicImage}
+                alt="Equipamento digital moderno de Raio-X Panorâmico na clínica, tecnologia diagnóstica no local"
+                width={1200}
+                height={1165}
                 loading="lazy"
               />
               <div className="xray-photo-label">
                 <ScanLine className="size-3.5 text-sage-dark" />
                 TECNOLOGIA QUE APROXIMA
               </div>
-              <span className="image-caption">Imagem ilustrativa do ambiente</span>
+              <span className="image-caption">Equipamento de Raio-X Panorâmico digital</span>
             </div>
             <div data-reveal style={{ "--delay": "120ms" } as React.CSSProperties}>
               <Eyebrow>Mais praticidade para você</Eyebrow>
