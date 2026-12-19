@@ -11,7 +11,7 @@ export const clinic = {
   instagram: "https://www.instagram.com/eloodontoclinica/",
   instagramHandle: "@eloodontoclinica",
   maps: "https://maps.app.goo.gl/6p4g5zrqGDnuhcjVA",
-  siteUrl: import.meta.env["VITE_SITE_URL"] || "",
+  siteUrl: import.meta.env["VITE_SITE_URL"] || "https://site-elo-odonto-clinica.vercel.app",
 };
 
 export function whatsappLink(number: string, treatment = "uma avaliação") {

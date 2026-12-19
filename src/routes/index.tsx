@@ -23,10 +23,18 @@ import { clinic, formatPhone, navigation, whatsappLink } from "@/lib/clinic";
 import smileImage from "@/assets/elo-smile.jpg";
 import panoramicImage from "@/assets/elo-panoramico.jpg";
 import spaceImagePrincipal from "@/assets/principal.png";
+import shareImage from "@/assets/share-image.png";
 
 const title = "Elo Odonto Clínica | Odontologia moderna e Raio-X Panorâmico";
 const description =
   "Seu sorriso merece um cuidado próximo. Conheça a Elo Odonto Clínica: atendimento acolhedor, tratamentos odontológicos e Raio-X Panorâmico no local.";
+
+const productionDomain = "https://site-elo-odonto-clinica.vercel.app";
+const baseUrl = (clinic.siteUrl || productionDomain).replace(/\/$/, "");
+const canonicalUrl = `${baseUrl}/`;
+const ogImageUrl = shareImage.startsWith("http")
+  ? shareImage
+  : `${baseUrl}${shareImage.startsWith("/") ? "" : "/"}${shareImage}`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -36,12 +44,22 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: clinic.name },
       { property: "og:locale", content: "pt_BR" },
+      { property: "og:url", content: canonicalUrl },
+      { property: "og:image", content: ogImageUrl },
+      { property: "og:image:secure_url", content: ogImageUrl },
+      { property: "og:image:alt", content: title },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: "635" },
+      { property: "og:image:height", content: "643" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: ogImageUrl },
+      { name: "twitter:image:alt", content: title },
     ],
-    links: clinic.siteUrl
-      ? [{ rel: "canonical", href: `${clinic.siteUrl.replace(/\/$/, "")}/` }]
-      : [],
+    links: [{ rel: "canonical", href: canonicalUrl }],
     scripts: [
       {
         type: "application/ld+json",
@@ -50,7 +68,8 @@ export const Route = createFileRoute("/")({
           "@type": "Dentist",
           name: clinic.name,
           description,
-          ...(clinic.siteUrl ? { url: clinic.siteUrl } : {}),
+          image: ogImageUrl,
+          url: canonicalUrl,
           ...(clinic.whatsapp ? { telephone: `+${clinic.whatsapp.replace(/\D/g, "")}` } : {}),
           ...(clinic.email ? { email: clinic.email } : {}),
           ...(clinic.address

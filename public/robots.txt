@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://site-elo-odonto-clinica.vercel.app/sitemap.xml
