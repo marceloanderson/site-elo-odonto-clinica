@@ -13,6 +13,7 @@ import {
   Zap,
   MessageCircle,
   CheckCircle2,
+  Users,
 } from "lucide-react";
 import { Header } from "@/components/elo/header";
 import { Brand, BrandSymbol } from "@/components/elo/brand";
@@ -24,6 +25,7 @@ import smileImage from "@/assets/elo-smile.jpg";
 import panoramicImage from "@/assets/elo-panoramico.jpg";
 import spaceImagePrincipal from "@/assets/principal.png";
 import shareImage from "@/assets/share-image.png";
+import teamImage from "@/assets/team-elo.jpg";
 
 const title = "Elo Odonto Clínica | Odontologia moderna e Raio-X Panorâmico";
 const description =
@@ -195,7 +197,7 @@ function Index() {
                   <ArrowUpRight />
                 </BookingButton>
                 <Button variant="editorial" asChild>
-                  <a href="#raio-x">
+                  <a href="#sobre">
                     Conheça a Elo
                     <ArrowRight />
                   </a>
@@ -240,7 +242,82 @@ function Index() {
           </div>
         </div>
 
-        <section id="raio-x" className="section-space">
+        <section id="sobre" className="section-space">
+          <div className="site-container about-layout">
+            <div data-reveal>
+              <Eyebrow>Conheça a Elo Odonto Clínica</Eyebrow>
+              <h2 className="section-heading mt-5">
+                Mais que uma clínica.
+                <br />
+                Um time dedicado a você.
+              </h2>
+              <p className="section-copy mt-5">
+                Acreditamos que um sorriso saudável nasce da confiança e do cuidado próximo. Na Elo,
+                reunimos profissionais apaixonados pela odontologia em um espaço acolhedor, com
+                tecnologia avançada e respeito ao seu tempo.
+              </p>
+              <div className="benefit-row">
+                <Users />
+                <div>
+                  <h3>Corpo clínico integrado e experiente</h3>
+                  <p>
+                    Dentistas dedicados a planejar cada etapa do seu tratamento com segurança,
+                    clareza e acompanhamento contínuo.
+                  </p>
+                </div>
+              </div>
+              <div className="benefit-row">
+                <Heart />
+                <div>
+                  <h3>Atendimento humanizado e escuta de verdade</h3>
+                  <p>
+                    Aqui você é acolhido sem pressa. Explicamos cada detalhe com transparência para
+                    você decidir com total tranquilidade.
+                  </p>
+                </div>
+              </div>
+              <div className="benefit-row">
+                <Sparkles />
+                <div>
+                  <h3>Estrutura completa e moderna</h3>
+                  <p>
+                    Consultórios planejados para seu bem-estar, com tecnologia e exames integrados
+                    para sua comodidade.
+                  </p>
+                </div>
+              </div>
+              <div className="mt-7">
+                <BookingButton>
+                  Conversar com nossa equipe
+                  <ArrowUpRight />
+                </BookingButton>
+              </div>
+              <p className="mt-3 text-[10px] leading-relaxed text-muted-foreground">
+                Atendimento com hora marcada para acolher você com exclusividade.
+              </p>
+            </div>
+            <div
+              className="about-photo"
+              data-reveal
+              style={{ "--delay": "120ms" } as React.CSSProperties}
+            >
+              <img
+                src={teamImage}
+                alt="Corpo clínico da Elo Odonto Clínica reunido no consultório"
+                width={853}
+                height={1280}
+                loading="lazy"
+              />
+              <div className="about-photo-label">
+                <Users className="size-3.5 text-sage-dark" />
+                CORPO CLÍNICO ELO
+              </div>
+              <span className="image-caption">Equipe dedicada ao seu sorriso</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="raio-x" className="section-space bg-surface">
           <div className="site-container xray-layout">
             <div className="xray-photo" data-reveal>
               <img
@@ -600,7 +677,7 @@ function Index() {
               </div>
             </div>
             <div>
-              <h3 className="mb-4 text-xs font-semibold">Conheça a Elo</h3>
+              <h3 className="mb-4 text-xs font-semibold">Navegação</h3>
               <nav className="flex flex-col gap-3" aria-label="Navegação do rodapé">
                 {navigation.map((item) => (
                   <a className="footer-link" key={item.href} href={item.href}>

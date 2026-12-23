@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clinic, formatPhone, whatsappLink } from "@/lib/clinic";
+import { clinic, formatPhone, navigation, whatsappLink } from "@/lib/clinic";
 
 describe("Clinic contact destinations", () => {
   it("uses the official Instagram supplied by the clinic", () => {
@@ -36,5 +36,31 @@ describe("Clinic contact destinations", () => {
   });
   it("configures the default production site URL", () => {
     expect(clinic.siteUrl).toBe("https://site-elo-odonto-clinica.vercel.app");
+  });
+});
+
+describe("Clinic site navigation", () => {
+  it("includes navigation link to Conheça a Elo pointing to #sobre", () => {
+    const aboutLink = navigation.find((item) => item.href === "#sobre");
+    expect(aboutLink).toBeDefined();
+    expect(aboutLink?.label).toBe("Conheça a Elo");
+  });
+
+  it("includes dedicated navigation link to Raio-X Panorâmico pointing to #raio-x", () => {
+    const xrayLink = navigation.find((item) => item.href === "#raio-x");
+    expect(xrayLink).toBeDefined();
+    expect(xrayLink?.label).toBe("Raio-X Panorâmico");
+  });
+
+  it("maintains the logical sequential order of page sections in navigation", () => {
+    const hrefs = navigation.map((item) => item.href);
+    expect(hrefs).toEqual([
+      "#inicio",
+      "#sobre",
+      "#raio-x",
+      "#tratamentos",
+      "#diferenciais",
+      "#contato",
+    ]);
   });
 });

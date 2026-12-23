@@ -39,8 +39,9 @@ export function formatPhone(number: string) {
 
 export const navigation = [
   { href: "#inicio", label: "Início" },
-  { href: "#diferenciais", label: "Diferenciais" },
+  { href: "#sobre", label: "Conheça a Elo" },
   { href: "#raio-x", label: "Raio-X Panorâmico" },
   { href: "#tratamentos", label: "Tratamentos" },
+  { href: "#diferenciais", label: "Diferenciais" },
   { href: "#contato", label: "Contato" },
 ];
