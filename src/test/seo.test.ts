@@ -31,12 +31,12 @@ describe("SEO and Social Sharing Embed Metadata", () => {
     expect(findProperty("og:type")).toBe("website");
     expect(findProperty("og:site_name")).toBe("Elo Odonto Clínica");
     expect(findProperty("og:locale")).toBe("pt_BR");
-    expect(findProperty("og:url")).toBe("https://site-elo-odonto-clinica.vercel.app/");
+    expect(findProperty("og:url")).toBe("https://www.eloodontoclinica.com.br/");
 
     // Open Graph Image
     const ogImage = findProperty("og:image");
     expect(ogImage).toBeDefined();
-    expect(ogImage).toMatch(/^https:\/\/site-elo-odonto-clinica\.vercel\.app/);
+    expect(ogImage).toMatch(/^https:\/\/www\.eloodontoclinica\.com\.br/);
     expect(ogImage).toContain("share-image.png");
 
     expect(findProperty("og:image:secure_url")).toBe(ogImage);
@@ -70,7 +70,7 @@ describe("SEO and Social Sharing Embed Metadata", () => {
     const head = (headFn as () => { links: Record<string, string>[] })();
     const canonical = head.links.find((l) => l["rel"] === "canonical");
 
-    expect(canonical?.href).toBe("https://site-elo-odonto-clinica.vercel.app/");
+    expect(canonical?.href).toBe("https://www.eloodontoclinica.com.br/");
   });
 
   it("includes share image in structured JSON-LD schema", () => {
@@ -81,8 +81,8 @@ describe("SEO and Social Sharing Embed Metadata", () => {
     expect(jsonLdScript).toBeDefined();
 
     const data = JSON.parse(jsonLdScript?.children ?? "{}");
-    expect(data.image).toMatch(/^https:\/\/site-elo-odonto-clinica\.vercel\.app/);
+    expect(data.image).toMatch(/^https:\/\/www\.eloodontoclinica\.com\.br/);
     expect(data.image).toContain("share-image.png");
-    expect(data.url).toBe("https://site-elo-odonto-clinica.vercel.app/");
+    expect(data.url).toBe("https://www.eloodontoclinica.com.br/");
   });
 });

@@ -35,7 +35,7 @@ describe("Clinic contact destinations", () => {
     expect(decodeURIComponent(link ?? "")).toContain("Gostaria de agendar um Raio-X Panorâmico.");
   });
   it("configures the default production site URL", () => {
-    expect(clinic.siteUrl).toBe("https://site-elo-odonto-clinica.vercel.app");
+    expect(clinic.siteUrl).toBe("https://www.eloodontoclinica.com.br");
   });
 });
 

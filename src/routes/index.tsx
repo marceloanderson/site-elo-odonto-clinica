@@ -31,7 +31,7 @@ const title = "Elo Odonto Clínica | Odontologia moderna e Raio-X Panorâmico";
 const description =
   "Seu sorriso merece um cuidado próximo. Conheça a Elo Odonto Clínica: atendimento acolhedor, tratamentos odontológicos e Raio-X Panorâmico no local.";
 
-const productionDomain = "https://site-elo-odonto-clinica.vercel.app";
+const productionDomain = "https://www.eloodontoclinica.com.br";
 const baseUrl = (clinic.siteUrl || productionDomain).replace(/\/$/, "");
 const canonicalUrl = `${baseUrl}/`;
 const ogImageUrl = shareImage.startsWith("http")

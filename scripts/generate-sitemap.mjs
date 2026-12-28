@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 
-const input = process.env["VITE_SITE_URL"] || "https://site-elo-odonto-clinica.vercel.app";
+const input = process.env["VITE_SITE_URL"] || "https://www.eloodontoclinica.com.br";
 let entry = "";
 if (input) {
   const url = new URL(input);
