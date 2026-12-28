@@ -97,6 +97,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Elo Odonto Clínica" },
       { property: "og:locale", content: "pt_BR" },
       { name: "twitter:card", content: "summary_large_image" },
+      {
+        name: "google-site-verification",
+        content: "rckxLr6_sSpgDnokcYkJLvGj_uRdFTmzCpfHDKgs2ek",
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

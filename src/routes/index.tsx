@@ -60,6 +60,10 @@ export const Route = createFileRoute("/")({
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: ogImageUrl },
       { name: "twitter:image:alt", content: title },
+      {
+        name: "google-site-verification",
+        content: "rckxLr6_sSpgDnokcYkJLvGj_uRdFTmzCpfHDKgs2ek",
+      },
     ],
     links: [{ rel: "canonical", href: canonicalUrl }],
     scripts: [

@@ -59,6 +59,11 @@ describe("SEO and Social Sharing Embed Metadata", () => {
     expect(findName("twitter:image:alt")).toBe(
       "Elo Odonto Clínica | Odontologia moderna e Raio-X Panorâmico",
     );
+
+    // Google Search Console verification
+    expect(findName("google-site-verification")).toBe(
+      "rckxLr6_sSpgDnokcYkJLvGj_uRdFTmzCpfHDKgs2ek",
+    );
   });
 
   it("includes canonical link pointing to production domain", () => {
